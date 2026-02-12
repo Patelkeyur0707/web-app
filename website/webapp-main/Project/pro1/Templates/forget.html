@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+    <link rel="stylesheet" href="{% static 'css/Forget.css' %}">
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="card">
+        <h1>Forgot Password?</h1>
+        <p class="subtitle">Enter your registered email to receive an OTP</p>
+
+        <form action="/Forget/{{ x }}" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="email" name="em" required>
+                <label>Email Address</label>
+            </div>
+
+            {% if Err %}
+                <div class="error-message">
+                    {{ Err }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn">
+                Send OTP
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/Login.css' %}">
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="card">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Login to your account</p>
+
+        <form action="Login-Page" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="email" name="em" required>
+                <label>Email Address</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="pw" required>
+                <label>Password</label>
+            </div>
+
+            <div class="form-group captcha-box">
+                {{ x.c }}
+                <label>Captcha</label>
+            </div>
+
+            {% if Err %}
+                <div class="error-message">
+                    {{ Err }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+            <div class="links">
+                <a href="/Forget/1">Forgot Password?</a>
+                <a href="/Register-Page">Create Account</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
